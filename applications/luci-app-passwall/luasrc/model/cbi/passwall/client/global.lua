@@ -482,6 +482,7 @@ o.description = desc
 		.. "<li>" .. translate("Accept: Trust the Reply, using this option can improve DNS resolution speeds for some mainland IPv4-only sites.") .. "</li>"
 		.. "</ul>"
 o:depends({dns_shunt = "chinadns-ng", tcp_proxy_mode = "proxy", chn_list = "direct"})
+o:depends({dns_shunt = "chinadns-ng", proxy_mode_preset = "chn_whitelist"})
 
 o = s:taboption("DNS", ListValue, "use_default_dns", translate("Default DNS"))
 o.default = "direct"
@@ -489,6 +490,7 @@ o:value("remote", translate("Remote DNS"))
 o:value("direct", translate("Direct DNS"))
 o.description = desc .. "</ul>"
 o:depends({dns_shunt = "dnsmasq", tcp_proxy_mode = "proxy", chn_list = "direct"})
+o:depends({dns_shunt = "dnsmasq", proxy_mode_preset = "chn_whitelist"})
 
 if has_smartdns then
 	o = s:taboption("DNS", ListValue, "smartdns_default_dns", translate("Default DNS"))
@@ -500,6 +502,7 @@ if has_smartdns then
 		.. "<li>" .. translate("Auto: Prefer mainland China IPs returned by direct DNS and fall back to remote DNS when no usable result is available.") .. "</li>"
 		.. "</ul>"
 	o:depends({dns_shunt = "smartdns", tcp_proxy_mode = "proxy", chn_list = "direct"})
+	o:depends({dns_shunt = "smartdns", proxy_mode_preset = "chn_whitelist"})
 end
 
 o = s:taboption("DNS", Flag, "force_https_soa", translate("Force HTTPS SOA"), translate("Force queries with qtype 65 to respond with an SOA record."))
@@ -527,20 +530,83 @@ function o.cfgvalue(self, section)
 		api.url("flush_set") .. "?redirect=1&reload=1", set_title)
 end
 
+-- [[ 代理模式 ]]
 s:tab("Proxy", translate("Mode"))
+
+local proxy_mode_values = {
+	gfw = {
+		chn_list = "0",
+		tcp_proxy_mode = "disable",
+		udp_proxy_mode = "disable"
+	},
+	chn_whitelist = {
+		chn_list = "direct",
+		tcp_proxy_mode = "proxy",
+		udp_proxy_mode = "proxy"
+	},
+	return_chn = {
+		use_gfw_list = "0",
+		chn_list = "proxy",
+		tcp_proxy_mode = "disable",
+		udp_proxy_mode = "disable"
+	},
+	global = {
+		use_gfw_list = "0",
+		chn_list = "0",
+		tcp_proxy_mode = "proxy",
+		udp_proxy_mode = "proxy"
+	}
+}
+
+local proxy_mode_controls = {}
+
+o = s:taboption("Proxy", ListValue, "proxy_mode_preset", translate("Proxy Mode"), translate("Rule lists such as Direct, Proxy and Block are enabled by default in preset modes."))
+o:value("gfw", translate("GFW List"))
+o:value("chn_whitelist", translate("Not China List (Mainland Whitelist, Recommended)"))
+o:value("return_chn", translate("China List (Return Home)"))
+o:value("global", translate("Global Proxy"))
+o:value("custom", translate("Custom Advanced Combination"))
+o.default = "chn_whitelist"
+o.rmempty = false
+
+local proxy_mode_preset = o
+function o.write(self, section, value)
+	local result = ListValue.write(self, section, value)
+	local preset = proxy_mode_values[value]
+	if preset then
+		m:del(section, "use_direct_list")
+		m:del(section, "use_proxy_list")
+		m:del(section, "use_block_list")
+		if preset.use_gfw_list == nil then
+			m:del(section, "use_gfw_list")
+		end
+		for option, setting in pairs(preset) do
+			m:set(section, option, setting)
+		end
+	end
+	return result
+end
 
 o = s:taboption("Proxy", Flag, "use_direct_list", translatef("Use %s", translate("Direct List")))
 o.default = "1"
+o:depends("proxy_mode_preset", "custom")
+proxy_mode_controls.use_direct_list = o
 
 o = s:taboption("Proxy", Flag, "use_proxy_list", translatef("Use %s", translate("Proxy List")))
 o.default = "1"
+o:depends("proxy_mode_preset", "custom")
+proxy_mode_controls.use_proxy_list = o
 
 o = s:taboption("Proxy", Flag, "use_block_list", translatef("Use %s", translate("Block List")))
 o.default = "1"
+o:depends("proxy_mode_preset", "custom")
+proxy_mode_controls.use_block_list = o
 
 if has_gfwlist then
 	o = s:taboption("Proxy", Flag, "use_gfw_list", translatef("Use %s", translate("GFW List")))
 	o.default = "1"
+	o:depends("proxy_mode_preset", "custom")
+	proxy_mode_controls.use_gfw_list = o
 end
 
 if has_chnlist or has_chnroute then
@@ -549,6 +615,8 @@ if has_chnlist or has_chnroute then
 	o:value("direct", translate("Direct Connection"))
 	o:value("proxy", translate("Proxy"))
 	o.default = "direct"
+	o:depends("proxy_mode_preset", "custom")
+	proxy_mode_controls.chn_list = o
 end
 
 ---- TCP Default Proxy Mode
@@ -556,25 +624,34 @@ o = s:taboption("Proxy", ListValue, "tcp_proxy_mode", "TCP " .. translate("Defau
 o:value("disable", translate("No Proxy"))
 o:value("proxy", translate("Proxy"))
 o.default = "proxy"
+o:depends("proxy_mode_preset", "custom")
+proxy_mode_controls.tcp_proxy_mode = o
 
 ---- UDP Default Proxy Mode
 o = s:taboption("Proxy", ListValue, "udp_proxy_mode", "UDP " .. translate("Default Proxy Mode"))
 o:value("disable", translate("No Proxy"))
 o:value("proxy", translate("Proxy"))
 o.default = "proxy"
+o:depends("proxy_mode_preset", "custom")
+proxy_mode_controls.udp_proxy_mode = o
 
 o = s:taboption("Proxy", DummyValue, "switch_mode", "")
 o.template = m:template_path("/global/proxy")
+o:depends("proxy_mode_preset", "custom")
 
----- Check the transparent proxy component
-local handle = io.popen("lsmod")
-local mods = ""
-if handle then
-	mods = handle:read("*a") or ""
-	handle:close()
+for name, option in pairs(proxy_mode_controls) do
+	local remove = option.remove
+	option.remove = function(self, section)
+		local values = proxy_mode_values[proxy_mode_preset:formvalue(section) or ""]
+		local value = values and values[name]
+		if value ~= nil then
+			return self.map:set(section, name, value)
+		end
+		return remove(self, section)
+	end
 end
 
-if (mods:find("REDIRECT") and mods:find("TPROXY")) or (mods:find("nft_redir") and mods:find("nft_tproxy")) then
+if api.get_transparent_proxy_support() then
 	o = s:taboption("Proxy", Flag, "localhost_proxy", translate("Localhost Proxy"), translate("When selected, localhost can transparent proxy."))
 	o.default = "1"
 	o.rmempty = false
@@ -670,13 +747,12 @@ if has_smartdns then
 	o:value("notice", "Notice")
 	o:value("info", "Info")
 	o:value("debug", "Debug")
-	o:depends({dns_shunt = "smartdns", log_smartdns = "1"})
+	o:depends("log_smartdns", "1")
 
 	o = s:taboption("log", Value, "smartdns_log_size", translate("Log Size") .. " (MB)")
 	o.default = "1"
 	o.datatype = "and(uinteger,min(1))"
-	o.rmempty = false
-	o:depends({dns_shunt = "smartdns", log_smartdns = "1"})
+	o:depends("log_smartdns", "1")
 
 	o = s:taboption("log", DummyValue, "_smartdns_log", translate("Log File"))
 	o.rawhtml = true
@@ -694,7 +770,7 @@ if has_smartdns then
 		end
 		return s
 	end
-	o:depends({dns_shunt = "smartdns", log_smartdns = "1"})
+	o:depends("log_smartdns", "1")
 
 	if api.fs.access("/usr/lib/smartdns_ui.so") or api.fs.access("/usr/lib/smartdns/smartdns_ui.so") then
 		o = s:taboption("log", Flag, "smartdns_ui", "SmartDNS " .. translate("Enable WebUI"))
@@ -705,12 +781,10 @@ if has_smartdns then
 		o = s:taboption("log", Value, "smartdns_ui_port", translate("WebUI Port"))
 		o.default = "9880"
 		o.datatype = "range(1,65535)"
-		o.rmempty = false
-		o:depends({dns_shunt = "smartdns", smartdns_ui = "1"})
+		o:depends("smartdns_ui", "1")
 
 		o = s:taboption("log", Value, "smartdns_ui_data_dir", translate("WebUI Database Directory"))
 		o.default = api.CACHE_PATH .. "/smartdns"
-		o.rmempty = false
 		o.validate = function(self, value, section)
 			value = api.trim(value)
 			if value:sub(1, 1) ~= "/" or value:find("%s") then
@@ -718,25 +792,24 @@ if has_smartdns then
 			end
 			return value
 		end
-		o:depends({dns_shunt = "smartdns", smartdns_ui = "1"})
+		o:depends("smartdns_ui", "1")
 
 		o = s:taboption("log", Value, "smartdns_ui_log_max_age", translate("WebUI Log Retention Days"))
 		o.default = "7"
 		o.datatype = "and(uinteger,min(1))"
-		o.rmempty = false
-		o:depends({dns_shunt = "smartdns", smartdns_ui = "1"})
+		o:depends("smartdns_ui", "1")
 
 		o = s:taboption("log", DummyValue, "_smartdns_ui_link", "WebUI")
 		o.rawhtml = true
 		o.cfgvalue = function(self, section)
-			local port = tonumber(m:get(section, "smartdns_ui_port")) or 9880
+			local port = tonumber((m:get(section, "smartdns_ui_port"))) or 9880
 			if port < 1 or port > 65535 or port % 1 ~= 0 then port = 9880 end
 			return string.format(
 				[[<input class="btn cbi-button cbi-button-apply" type="button" value="%s" onclick="var host = window.location.hostname; if (host.indexOf(':') !== -1 &amp;&amp; host.charAt(0) !== '[') host = '[' + host + ']'; window.open('http://' + host + ':%d', '_blank', 'noopener,noreferrer');" />]],
 				translate("Open WebUI"), port
 			)
 		end
-		o:depends({dns_shunt = "smartdns", smartdns_ui = "1"})
+		o:depends("smartdns_ui", "1")
 	end
 end
 

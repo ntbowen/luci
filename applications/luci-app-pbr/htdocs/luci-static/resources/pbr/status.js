@@ -5,20 +5,27 @@
 "require rpc";
 "require form";
 "require baseclass";
+"require uci";
 
 var pkg = {
 	get Name() {
 		return "pbr";
 	},
+	// Must equal pbr's pkg.compat and rpcdCompat in luci.pbr. Any change to
+	// pbr's error/warning catalog bumps all five in lockstep: pbr pkg.uc,
+	// pbr files/etc/init.d/pbr, pbr tests/04_policies/01_start_dynamic_routing,
+	// this getter, and rpcdCompat. A mismatch trips isVersionMismatch() below
+	// and tells the user their WebUI is outdated, so the two packages have to
+	// be released together.
 	get LuciCompat() {
-		return 33;
+		return 38;
 	},
 	get ReadmeCompat() {
-		return "1.2.3";
+		return "1.2.4";
 	},
 	get URL() {
 		return (
-			"https://docs.openwrt.melmac.ca/" +
+			"https://docs.mossdef.org/" +
 			pkg.Name +
 			"/" +
 			(pkg.ReadmeCompat ? pkg.ReadmeCompat + "/" : "")
@@ -26,7 +33,7 @@ var pkg = {
 	},
 	get DonateURL() {
 		return (
-			"https://docs.openwrt.melmac.ca/" +
+			"https://docs.mossdef.org/" +
 			pkg.Name +
 			"/" +
 			(pkg.ReadmeCompat ? pkg.ReadmeCompat + "/" : "") +
@@ -35,6 +42,19 @@ var pkg = {
 	},
 	isVersionMismatch: function (luci, pkg, rpcd) {
 		return luci !== pkg || pkg !== rpcd || luci !== rpcd;
+	},
+	// HTML-escape an untrusted value with LuCI's %h format specifier so text
+	// reflected into status messages cannot inject markup when appended via
+	// innerHTML by E()/dom.create. Arrays are escaped element-wise: this is
+	// applied to e.info straight off the rpcd reply, so an array-valued info
+	// would otherwise reach template.format() and innerHTML unescaped. The one
+	// array built in this file, warningInternalVersionMismatch's anchor tags,
+	// is pushed after that map and never passes through here.
+	escapeInfo: function (info) {
+		var esc = function (value) {
+			return value != null && value !== "" ? "%h".format(value) : value;
+		};
+		return Array.isArray(info) ? info.map(esc) : esc(info);
 	},
 	formatMessage: function (info, template) {
 		if (!template) return _("Unknown message") + "<br />";
@@ -46,6 +66,7 @@ var pkg = {
 	},
 	buildGatewayElements: function (gw) {
 		const gateways = Array.isArray(gw) ? gw : Object.values(gw);
+		const ipv6Enabled = uci.get(pkg.Name, "config", "ipv6_enabled") === "1";
 		const elements = [];
 		gateways.forEach(function (g) {
 			const iface = g.name;
@@ -57,11 +78,10 @@ var pkg = {
 			const display = g.label || iface;
 			const parts = [display];
 			if (g.device_ipv4 && g.device_ipv4 !== iface) parts.push(g.device_ipv4);
-			if (g.gateway_ipv4) parts.push(g.gateway_ipv4);
-			if (g.gateway_ipv6) {
-				if (g.device_ipv6 && g.device_ipv6 !== iface)
-					parts.push(g.device_ipv6);
-				parts.push(g.gateway_ipv6);
+			parts.push(g.gateway_ipv4 || "0.0.0.0");
+			if (ipv6Enabled) {
+				if (g.device_ipv6 && g.device_ipv6 !== iface) parts.push(g.device_ipv6);
+				parts.push(g.gateway_ipv6 || "::0");
 			}
 			var line = parts.join("/");
 			if (g.default) {
@@ -171,15 +191,18 @@ var status = baseclass.extend({
 			reply = {
 				enabled: reply.enabled || false,
 				running: reply.running || false,
-				running_iptables: reply.running_iptables || false,
 				running_nft: reply.running_nft || false,
 				running_nft_file: reply.running_nft_file || false,
 				version: reply.version || null,
 				packageCompat: reply.packageCompat || 0,
 				rpcdCompat: reply.rpcdCompat || 0,
 				gateways: reply.gatewaysList || [],
-				errors: reply.errors || [],
-				warnings: reply.warnings || [],
+				errors: (reply.errors || []).map(function (e) {
+					return Object.assign({}, e, { info: pkg.escapeInfo(e.info) });
+				}),
+				warnings: (reply.warnings || []).map(function (e) {
+					return Object.assign({}, e, { info: pkg.escapeInfo(e.info) });
+				}),
 			};
 
 			if (
@@ -214,9 +237,7 @@ var status = baseclass.extend({
 				text = _("Version %s").format(reply.version) + " - ";
 				if (reply.running) {
 					text += _("Running");
-					if (reply.running_iptables) {
-						text += " (" + _("iptables mode") + ").";
-					} else if (reply.running_nft_file) {
+					if (reply.running_nft_file) {
 						text += " (" + _("fw4 nft file mode") + ").";
 					} else if (reply.running_nft) {
 						text += " (" + _("nft mode") + ").";
@@ -284,19 +305,25 @@ var status = baseclass.extend({
 					),
 					warningResolverNotSupported: _(
 						"Resolver set (%s) is not supported on this system.",
-					).format(L.uci.get(pkg.Name, "config", "resolver_set")),
+					).format(pkg.escapeInfo(uci.get(pkg.Name, "config", "resolver_set"))),
 					warningAGHVersionTooLow: _(
 						"Installed AdGuardHome (%s) doesn't support 'ipset_file' option.",
 					),
 					warningPolicyProcessCMD: _("%s"),
-					warningTorUnsetParams: _(
-						"Please unset 'src_addr', 'src_port' and 'dest_port' for policy '%s'",
+					warningPolicyProtoNoPort: _(
+						"Policy %s: 'proto' is ignored without a port, so every protocol is routed; set the port range to '0-65535' to match all of it",
+					),
+					warningPolicyProtoPortless: _(
+						"Policy %s: this protocol cannot be matched by a policy and is ignored; to route ICMP use the 'Default ICMP Interface' setting instead",
+					),
+					warningTorUnsetSrcPort: _(
+						"Please unset 'src_port' for policy '%s': it produces an invalid rule",
+					),
+					warningTorUnsetDestPort: _(
+						"Please unset 'dest_port' for policy '%s': it is ignored",
 					),
 					warningTorUnsetProto: _(
 						"Please unset 'proto' or set 'proto' to 'all' for policy '%s'",
-					),
-					warningTorUnsetChainIpt: _(
-						"Please unset 'chain' or set 'chain' to 'PREROUTING' for policy '%s'",
 					),
 					warningTorUnsetChainNft: _(
 						"Please unset 'chain' or set 'chain' to 'prerouting' for policy '%s'",
@@ -343,6 +370,12 @@ var status = baseclass.extend({
 						'<a href="' + pkg.URL + '#routing-tables-modes" target="_blank">',
 						"</a>",
 					),
+					warningInterfaceRoutingUnknownGateway4: _(
+						"Unknown IPv4 gateway for '%s'",
+					),
+					warningInterfaceRoutingUnknownGateway6: _(
+						"Unknown IPv6 gateway for '%s'",
+					),
 				};
 				var warningsTitle = E(
 					"label",
@@ -379,16 +412,12 @@ var status = baseclass.extend({
 					errorConfigValidation: _("Config (%s) validation failure").format(
 						"/etc/config/" + pkg.Name,
 					),
-					errorNoIptables: _("%s binary cannot be found").format("iptables"),
-					errorNoIpset: _(
-						"Resolver set support (%s) requires ipset, but ipset binary cannot be found",
-					).format(L.uci.get(pkg.Name, "config", "resolver_set")),
 					errorNoNft: _(
 						"Resolver set support (%s) requires nftables, but nft binary cannot be found",
-					).format(L.uci.get(pkg.Name, "config", "resolver_set")),
+					).format(pkg.escapeInfo(uci.get(pkg.Name, "config", "resolver_set"))),
 					errorResolverNotSupported: _(
 						"Resolver set (%s) is not supported on this system",
-					).format(L.uci.get(pkg.Name, "config", "resolver_set")),
+					).format(pkg.escapeInfo(uci.get(pkg.Name, "config", "resolver_set"))),
 					errorServiceDisabled: _(
 						"The %s service is currently disabled",
 					).format(pkg.Name),
@@ -403,9 +432,6 @@ var status = baseclass.extend({
 					).format(
 						'<a href="' + pkg.URL + '#uplink_interface" target="_blank">',
 						"</a>!<br />",
-					),
-					errorIpsetNameTooLong: _(
-						"The ipset name '%s' is longer than allowed 31 characters",
 					),
 					errorNftsetNameTooLong: _(
 						"The nft set name '%s' is longer than allowed 255 characters",
@@ -444,6 +470,12 @@ var status = baseclass.extend({
 					errorPolicyProcessMismatchFamily: _(
 						"Mismatched IP family between in policy '%s'",
 					),
+					errorPolicyUnknownChain: _(
+						"Policy %s: unknown chain; use 'prerouting', 'forward' or 'output'",
+					),
+					errorPolicyProtoPortNotSupported: _(
+						"Policy %s: this protocol cannot match a port; unset the port, otherwise nft rejects the whole ruleset",
+					),
 					errorPolicyProcessUnknownProtocol: _(
 						"Unknown protocol in policy '%s'",
 					),
@@ -459,6 +491,9 @@ var status = baseclass.extend({
 					),
 					errorInterfaceMarkOverflow: _(
 						"Interface mark for '%s' exceeds the fwmask value",
+					),
+					errorInterfacePriorityExhausted: _(
+						"No IP rule priority left to allocate for '%s'",
 					),
 					errorFailedToResolve: _("Failed to resolve '%s'"),
 					errorInvalidOVPNConfig: _(
@@ -487,9 +522,6 @@ var status = baseclass.extend({
 					errorRequiredBinaryMissing: _("Required binary '%s' is missing"),
 					errorInterfaceRoutingUnknownDevType: _(
 						"Unknown IPv6 Link type for device '%s'",
-					),
-					errorInterfaceRoutingUnknownGateway: _(
-						"Unknown Gateway for device '%s'",
 					),
 					errorMktempFileCreate: _(
 						"Failed to create temporary file with mktemp mask: '%s'",
@@ -738,7 +770,7 @@ RPC.on("setInitAction", function (reply) {
 	}
 });
 
-return L.Class.extend({
+return baseclass.extend({
 	status: status,
 	pkg: pkg,
 	getInitStatus: getInitStatus,

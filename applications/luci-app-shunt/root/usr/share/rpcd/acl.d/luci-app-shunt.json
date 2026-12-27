@@ -2,9 +2,31 @@
 	"luci-app-shunt": {
 		"description": "Grant access to LuCI app shunt",
 		"write": {
+			"ubus": {
+				"file": [
+					"write"
+				],
+				"shunt": [
+					"refresh"
+				]
+			},
 			"uci": [
 				"shunt"
-			]
+			],
+			"file": {
+				"/etc/shunt/*": [
+					"write"
+				],
+				"/etc/init.d/shunt stop": [
+					"exec"
+				],
+				"/etc/init.d/shunt start": [
+					"exec"
+				],
+				"/etc/init.d/shunt restart": [
+					"exec"
+				]
+			}
 		},
 		"read": {
 			"ubus": {
@@ -14,34 +36,31 @@
 				],
 				"rpc-sys": [
 					"packagelist"
+				],
+				"log": [
+					"read"
+				],
+				"file": [
+					"read",
+					"stat",
+					"exec"
 				]
 			},
 			"uci": [
 				"shunt"
 			],
 			"file": {
-				"/etc/init.d/shunt stop": [
-					"exec"
-				],
-				"/etc/init.d/shunt start": [
-					"exec"
-				],
-				"/etc/init.d/shunt restart": [
-					"exec"
+				"/etc/shunt/*": [
+					"read",
+					"list"
 				],
 				"/etc/init.d/shunt running": [
 					"exec"
 				],
-				"/usr/sbin/shunt refresh": [
+				"/sbin/logread -e shunt": [
 					"exec"
 				]
-			},
-			"cgi-io": [
-				"exec"
-			],
-			"log": [
-				"read"
-			]
+			}
 		}
 	}
 }

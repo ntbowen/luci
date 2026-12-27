@@ -1,567 +1,812 @@
-# zh_Hans translation for luci-app-shunt
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-09-11 \n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: Chinese (Simplified) <openwrt-zh-cn@lists.openwrt.org>\n"
-"Language: zh_Hans\n"
-"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hans\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Last-Translator: Hosted Weblate user 54392 "
+"<hamburger2048@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
+"projects/openwrt/luciapplicationsshunt/zh_Hans/>\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"PO-Revision-Date: 2026-12-08 14:22+0000\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:345
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:372
 msgid "%d name(s) every %ds"
-msgstr "%d 个名称，每 %d 秒"
+msgstr "每 %d 秒 %d 个名称"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:191
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:161
 msgid ""
 "%d of %d observed responses were not used. That is normal: the observer sees "
 "every answer on the network, and only the ones for a domain you routed are "
 "of any interest."
-msgstr "%d 个响应未被使用（共观察到 %d 个）。这是正常的：观察者会看到网络上的每个应答，只有那些被你路由的域名的应答才有意义。"
+msgstr ""
+"未使用 %d 个观测到的响应，共 %d 个观测到的响应。这是正常的：观测程序看到网络"
+"上的每个回应，但只对你路由的域的回应感兴趣。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:85
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:48
+msgid "%d of %d shown"
+msgstr "已显示 %d 个，共 %d 个"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:101
 msgid "%d pkt matched"
-msgstr "匹配 %d 个数据包"
+msgstr "匹配了 %d 个数据包"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:27
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:28
 msgid "%dh %dm"
-msgstr "%d 小时 %d 分"
+msgstr "%d 小时 %d 分钟"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:31
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:32
 msgid "%dm %ds"
-msgstr "%d 分 %d 秒"
+msgstr "%d 分钟 %d 秒"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:33
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:34
 msgid "%ds"
 msgstr "%d 秒"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:71
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:132
+msgid "(limit)"
+msgstr "(限制)"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:209
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:78
+msgid "Action"
+msgstr "操作"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:48
+msgid "Action failed: %s"
+msgstr "操作失败：%s"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:58
 msgid "Add policy"
 msgstr "添加策略"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:134
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:179
 msgid "Address"
 msgstr "地址"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:123
-msgid "Answer carried no usable address"
-msgstr "应答中没有可用的地址"
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:300
+msgid "Address begins with …"
+msgstr "地址开头为…"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:186
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:476
+msgid ""
+"Addresses that answer ICMP echo, reachable through every policy interface - "
+"public resolvers are the usual choice. Every interface a route policy uses "
+"is probed through itself every 5 seconds; one that answers no target for "
+"three rounds is treated as down and its policies fall back until it answers "
+"again. Empty means no tracking, see the README."
+msgstr ""
+"可通过每个策略接口抵达的响应 ICMP echo 消息的地址——公共解析器是通常的选择。一"
+"条路由策略使用的每个接口每 5 秒钟通过其自身被探测；一个接口如果三轮探测均未响"
+"应则被视为 down，其策略将后撤，直到该接口再次回应。空白表示无追踪，详见 "
+"README。"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:93
+msgid "Answer carried no usable address"
+msgstr "应答没有携带可用地址"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:156
 msgid "Answers used for a policy"
 msgstr "用于策略的应答"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:56
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:41
+#: applications/luci-app-shunt/htdocs/luci-static/resources/shunt/common.js:42
 msgid "Apply failed: %s"
 msgstr "应用失败：%s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:104
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:115
 msgid "Block the traffic (killswitch)"
-msgstr "阻断流量（切断开关）"
+msgstr "拦截流量（Killswitch）"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:137
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:82
+msgid "Bypass - leave the traffic alone"
+msgstr "旁路——不改动流量"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:182
 msgid "Bytes routed"
-msgstr "已路由字节数"
+msgstr "已路由的字节数"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:113
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:445
+msgid ""
+"Ceiling in seconds for a learned address in its Set. An address learned from "
+"a DNS answer expires with the TTL of that answer, clamped to the range 60 to "
+"this value; a polled address uses this value. Keep it well above the poll "
+"interval."
+msgstr ""
+"其集合中学到的地址的最长秒数。从 DNS 应答学到的地址随该应答的 TTL 而过期，固"
+"定到这个值的 60 区间；轮询地址使用这个值。保持该值远高于轮询间隔。"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:134
 msgid "Client MACs this policy applies to, ORed with the addresses above."
-msgstr "此策略适用的客户端 MAC 地址，与上方地址做“或”运算。"
+msgstr "这条策略应用到的客户端 MAC，和上方的地址之间关系为 OR。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:178
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:226
 msgid "Client Selectors"
 msgstr "客户端选择器"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:108
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:129
 msgid ""
 "Client addresses or prefixes this policy applies to. Leave empty to apply to "
 "every client."
-msgstr "此策略适用的客户端地址或前缀。留空表示应用到所有客户端。"
+msgstr "此策略应用到哪些客户端地址或前缀。留空应用到每个客户端。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:131
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:101
 msgid "Compression pointer in the question"
-msgstr "查询中的压缩指针"
+msgstr "涉及到的指针压缩"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:394
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:424
 msgid "DNS Observer Settings"
-msgstr "DNS 观察器设置"
+msgstr "DNS 观测程序设置"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:181
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:151
 msgid "DNS responses observed on %s since the service started"
-msgstr "服务启动以来在 %s 上观察到的 DNS 应答"
+msgstr "服务器启动以来在 %s 上观察到的 DNS 响应"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:400
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:431
 msgid "Debug Logging"
-msgstr "调试日志"
+msgstr "调试记录"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:128
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:161
+msgid "Destination Address Files"
+msgstr "目标地址文件"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:156
 msgid "Destination Addresses"
 msgstr "目标地址"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:123
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:151
 msgid "Destination Ports"
 msgstr "目标端口"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:129
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:157
 msgid "Destination addresses or prefixes to route into this policy."
-msgstr "要路由到此策略的目标地址或前缀。"
+msgstr "要路由进该策略的目标地址或前缀。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:121
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:173
+msgid "Domain Files"
+msgstr "域名文件"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:91
 msgid "Domain is in no policy"
-msgstr "域名不在任何策略中"
+msgstr "域名不在策略中"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:133
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:168
 msgid "Domains"
 msgstr "域名"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:397
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:428
 msgid "Enable the shunt service."
-msgstr "启用分流器服务。"
+msgstr "启用 shunt 服务。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:396
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:86
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:427
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:73
 msgid "Enabled"
 msgstr "已启用"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:413
-msgid "Entry Lifetime"
-msgstr "条目有效期"
-
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:125
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:95
 msgid "Error reply, e.g. NXDOMAIN"
-msgstr "错误应答，例如 NXDOMAIN"
+msgstr "错误回复，如 NXDOMAIN"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:64
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:51
 msgid ""
 "Evaluated top to bottom - the first policy a packet matches wins. Within one "
 "policy the selectors are ANDed: source plus domain means only that client, "
 "and only to those domains."
-msgstr "按自上而下顺序评估——数据包匹配的第一个策略生效。在同一策略内，选择器之间为“与”关系：源地址加域名表示仅该客户端且仅这些域名。"
+msgstr ""
+"从上到下评估——数据包匹配的第一条策略胜出。一条策略中选择器之间的关系为 AND："
+"源加域只表示那个客户端，并且只针对那些域。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:135
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:139
+msgid ""
+"Everything arriving on these devices, ORed with the client selectors above - "
+"a whole guest network or VLAN, in IPv4 and IPv6 alike, whatever prefix it "
+"gets. Not the router's own traffic. For domains, add the device to the "
+"observed devices as well."
+msgstr ""
+"到达这些设备上的一切，和上方客户端选择器之间关系为 OR——整个访客网络或 VLAN，"
+"IPv4 和 IPv6 都一样，不论获取的前缀是什么。不是路由器自己的流量。对于域名，也"
+"把设备添加到观测到的设备中。"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:15
+msgid "Expecting a bare file name or an absolute path, without whitespace"
+msgstr "期待裸文件名或绝对路径，没有空白"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:180
 msgid "Expires"
-msgstr "过期时间"
+msgstr "过期"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:143
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:113
 msgid "Extension header chain too long"
-msgstr "扩展头链过长"
+msgstr "扩展头链太长"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:103
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:114
 msgid "Fall through to the normal uplink"
-msgstr "回落到正常上行链路"
+msgstr "退回正常上行链路"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:209
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:215
 msgid "Fallback"
-msgstr "回退"
+msgstr "备选"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:102
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:111
 msgid "Fallback Behavior"
-msgstr "回退行为"
+msgstr "备选行为"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:138
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:162
+msgid ""
+"Files with one address or prefix per line, IPv4 and IPv6 mixed, for large "
+"published ranges. A bare name lives under /tmp/shunt, an absolute path is "
+"used as given. After the file changed, refresh below."
+msgstr ""
+"每行一个地址或前缀（IPv4 和 IPv6 混搭）的文件，用于大量已发布地址段。裸名称位"
+"于 /tmp/shunt 目录下，绝对路径按给定的使用。文件更改后，在下方刷新。"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:174
+msgid ""
+"Files with one domain pattern per line, for large or community-maintained "
+"lists. A bare name lives under /tmp/shunt, an absolute path is used as "
+"given. Entries from a file are learned by the DNS observer only, never "
+"polled; after the file changed, refresh below."
+msgstr ""
+"每行一个域名模式的文件，用于大型列表或社区维护的列表。裸名称位于 /tmp/shunt "
+"目录下，绝对路径按给定的使用。来自文件的条目只被 DNS 观测程序学习，永远不会被"
+"轮询；文件更改后，在下方刷新。"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:108
 msgid "Frame ends mid-structure"
-msgstr "帧在结构中间结束"
+msgstr "帧在结构尚未完成时结束"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:393
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:423
 msgid "General Settings"
 msgstr "常规设置"
 
 #: applications/luci-app-shunt/root/usr/share/rpcd/acl.d/luci-app-shunt.json:3
 msgid "Grant access to LuCI app shunt"
-msgstr "授予访问 LuCI 分流器应用的权限"
+msgstr "将权限授予 LuCI 应用 shunt"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:142
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:400
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:425
+msgid "Health Tracking"
+msgstr "健康度追踪"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:112
 msgid "IP fragment"
-msgstr "IP 分片"
+msgstr "IP 段"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:138
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:180
 msgid "IPv4 Gateway Override"
 msgstr "IPv4 网关覆盖"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:144
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:186
 msgid "IPv6 Gateway Override"
 msgstr "IPv6 网关覆盖"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:141
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:111
 msgid "Inconsistent IP header length"
 msgstr "IP 头长度不一致"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:145
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:115
 msgid "Inconsistent UDP length"
 msgstr "UDP 长度不一致"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:204
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:91
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:210
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:87
 msgid "Interface"
 msgstr "接口"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:367
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:126
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:120
+msgid "Keep Local Traffic"
+msgstr "保持本地流量"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:459
+msgid "Learned Address Limit"
+msgstr "学到的地址的限制"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:395
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:171
 msgid "Learned addresses"
-msgstr "学习到的地址"
+msgstr "学到的地址"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:153
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:198
+msgid "Learned addresses (%d of %d shown)"
+msgstr "学到的地址数（显示了 %d 个，共 %d 个）"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:199
 msgid "Learned addresses (%d)"
-msgstr "学习到的地址（%d）"
+msgstr "学到的地址(%d)"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:401
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:432
 msgid ""
 "Log every observed DNS answer and every set write. Useful for a bug report, "
 "noisy in normal operation - on a router running adblock roughly half of all "
 "answers are error replies, and each one gets a line."
-msgstr "记录每个观察到的 DNS 应答和每个集合写入。对提交错误报告有用，正常运行时会很嘈杂——在运行 adblock 的路由器上，大约一半的应答都是错误回复，每个都会占一行。"
+msgstr ""
+"记录每个观测到的 DNS 应答和每个集合写入。对 bug 报告有用，但在常规运行下显得"
+"多余——在运行 adblock 的路由器上，所有应答中的大约一半是错误回应，而每个这样的"
+"回应都会占一行。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:404
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:435
 msgid "Manage rp_filter"
-msgstr "管理反向路由过滤"
+msgstr "管理 rp_filter"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:205
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:211
 msgid "Mark"
 msgstr "标记"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:129
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:444
+msgid "Maximum Entry Lifetime"
+msgstr "条目最长生存时间"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:99
 msgid "Message ends mid-structure"
-msgstr "消息在结构中间结束"
+msgstr "消息在结构尚未完成时结束"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:130
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:100
 msgid "Message too long"
-msgstr "消息过长"
+msgstr "消息太长"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:134
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:460
+msgid ""
+"Most addresses one learned Set holds, per policy and address family. An "
+"address beyond it is not learned until older ones expire and takes the "
+"normal uplink meanwhile. It bounds what a host on an observed segment can do "
+"with forged DNS answers; raise it only if a policy with a very large list "
+"reaches it."
+msgstr ""
+"每个策略和地址族中，每个已学习集合最多保存指定数量的地址。超过此上限的地址不"
+"会被学习，必须等到较早学习的地址过期后才能加入；在此期间，这些地址的流量将使"
+"用常规上行链路。此限制用于约束已被监测网段上的主机利用伪造的 DNS 响应所能造成"
+"的影响。只有当某个策略包含非常庞大的地址列表，并且确实达到此上限时，才应提高"
+"该值。"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:104
 msgid "Name has a byte outside a-z 0-9 - _"
-msgstr "名称包含 a-z、0-9、-、_ 以外的字节"
+msgstr "名称有一个字节不在 a-z 0-9 - _ 中"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:133
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:103
 msgid "Name too long"
-msgstr "名称过长"
+msgstr "名称太长"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:139
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:109
 msgid "Neither IPv4 nor IPv6"
-msgstr "既不是 IPv4 也不是 IPv6"
+msgstr "非 IPv4 和 IPv6"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/logtemplate.js:33
 msgid "No %s related logs yet!"
-msgstr "还没有与 %s 相关的日志！"
+msgstr "还没有 %s 相关的日志！"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:179
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:227
 msgid "No client is selected, so every client is covered."
-msgstr "未选择客户端，因此覆盖所有客户端。"
+msgstr "未选中客户端，因此覆盖每一个客户端。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:198
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:25
+msgid "No output"
+msgstr "无输出"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:203
 msgid "No policy is active."
-msgstr "没有策略处于活动状态。"
+msgstr "无策略活跃。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:258
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:57
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:277
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:44
 msgid "No shunt config found!"
 msgstr "未找到 shunt 配置！"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:144
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:114
 msgid "Not UDP"
 msgstr "非 UDP"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:126
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:96
 msgid "Not a response"
-msgstr "不是响应"
+msgstr "非响应"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:122
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:92
 msgid "Not an address query"
-msgstr "不是地址查询"
+msgstr "非地址查询"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:128
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:98
 msgid "Not exactly one question"
-msgstr "问题数量不恰好为一个"
+msgstr "根本不是个问题"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:127
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:172
 msgid ""
 "Nothing learned yet. The service fills these from its poll cycle and from "
 "observed DNS answers."
-msgstr "尚未学习到任何内容。服务会通过轮询周期和观察到的 DNS 应答来填充这些条目。"
+msgstr "还没学到东西。服务从其轮询周期和观测到的 DNS 应答来填充这些。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:433
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:469
 msgid "Observed Devices"
-msgstr "观察设备"
+msgstr "观测到的设备"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:139
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:181
 msgid ""
-"Only needed when the gateway discovered from netifd is wrong. Point to point "
-"interfaces need no gateway at all."
-msgstr "仅当从 netifd 发现的网关不正确时才需要。点对点接口完全不需要网关。"
+"Only needed when the gateway discovered from netifd is wrong, and only for a "
+"policy with a single interface. Point to point interfaces need no gateway at "
+"all."
+msgstr ""
+"仅在从 netifd 发现的网关不正确时才需要，仅对于有单一接口的策略。点到点接口根"
+"本无需网关。"
 
 #: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:23
 msgid "Overview"
 msgstr "概览"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:136
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:181
 msgid "Packets routed"
-msgstr "已路由数据包"
+msgstr "已路由的数据包"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:428
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:464
 msgid "Passive DNS Observer"
-msgstr "被动 DNS 观察器"
+msgstr "被动 DNS 观测程序"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:63
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:50
 #: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:31
 msgid "Policies"
 msgstr "策略"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:203
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:133
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:208
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:178
 msgid "Policy"
 msgstr "策略"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:265
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:284
 msgid ""
 "Policy based routing by mac, source, destination and domain. For further "
 "information please check the %s."
-msgstr "基于 MAC、源、目标和域名的策略路由。更多信息请查看 %s。"
+msgstr "根据 mac、来源、目的地和域名的基于策略的路由。进一步信息请查看 %s。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:370
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:398
 msgid "Poll"
 msgstr "轮询"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:408
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:439
 msgid "Poll Interval"
 msgstr "轮询间隔"
 
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:475
+msgid "Probe Targets"
+msgstr "探测目标"
+
 #: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:47
 msgid "Processing Log"
-msgstr "处理日志"
+msgstr "正在处理日志"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:117
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:145
 msgid "Protocols"
 msgstr "协议"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:429
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:104
+msgid "Proxy Port"
+msgstr "代理端口"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:465
 msgid ""
 "Read DNS answers as they pass the LAN device, whichever resolver produced "
 "them. Required for wildcard domains, which cannot be resolved ahead of time."
-msgstr "在 DNS 应答经过 LAN 设备时读取它们，无论由哪个解析器产生。通配符域名需要此功能，因为它们无法提前解析。"
+msgstr ""
+"在 DNS 应答通过 LAN 设备时读取它们，不管这些应答由哪个解析器所产生。对于通配"
+"符域名是必需的，这类域名无法提前解析。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:135
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:105
 msgid "Record length does not fit the type"
-msgstr "记录长度与类型不匹配"
+msgstr "记录长度和类型不符"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:249
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:313
 msgid "Refresh"
 msgstr "刷新"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:239
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:213
+msgid "Refresh List Files"
+msgstr "刷新列表文件"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:30
+msgid "Refresh failed: %s"
+msgstr "刷新失败：%s"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:258
 msgid "Rejected settings"
 msgstr "被拒绝的设置"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:132
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:102
 msgid "Reserved label type"
 msgstr "保留的标签类型"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:118
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:146
 msgid "Restrict to tcp, udp or both. A port without a protocol covers both."
-msgstr "限制为 tcp、udp 或两者。未指定协议的端口同时包含两者。"
+msgstr "仅限 tcp、udp 或两者。没有协议的端口覆盖 tcp 和 udp。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:330
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:349
 msgid "Reverse path filtering is strict"
-msgstr "反向路由过滤处于严格模式"
+msgstr "反向路径筛选为 strict"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:208
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:81
+msgid "Route into a policy interface"
+msgstr "路由进策略接口"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:79
+msgid ""
+"Route the selected traffic into the interface below, bypass it - a bypass "
+"policy marks nothing and exempts the traffic from every policy after it - or "
+"hand it to a transparent proxy on the router."
+msgstr ""
+"将所选的流量路由到下方接口中，绕过它——旁路策略什么也不标记并让流量豁免每一条"
+"在它后面的策略——或者将它交给该路由器上的一个透明代理。"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:214
 msgid "Routes"
 msgstr "路由"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:207
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:213
 msgid "Rules"
 msgstr "规则"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:457
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:159
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:502
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:204
 msgid "Save & Restart"
 msgstr "保存并重启"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:414
-msgid ""
-"Seconds a learned address stays in its Set. Keep this well above the poll "
-"interval."
-msgstr "学习到的地址在集合中保留的秒数。应明显高于轮询间隔。"
-
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:409
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:440
 msgid "Seconds between poll cycles."
-msgstr "轮询周期间的秒数。"
+msgstr "轮询周期间隔（秒）。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:362
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:90
+msgid "Sent into the router, not an answer to a client"
+msgstr "发送进路由器，不是对客户端的应答"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:390
 msgid "Service"
 msgstr "服务"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:232
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:282
 #: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:39
 msgid "Set Reporting"
 msgstr "集合报告"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:405
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:436
 msgid ""
 "Set rp_filter to 2 on shunt's own policy interfaces, at start and when one "
 "comes up."
-msgstr "在分流器自己的策略接口启动及上线时，将反向路由过滤设置为 2。"
+msgstr ""
+"在启动时和 shunt 自己的策略接口即将出现时将该接口上的 rp_filter 设为 2。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:390
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:420
 msgid "Settings"
 msgstr "设置"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:422
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:453
 msgid ""
 "Should be at least twice the poll interval (%d), otherwise entries expire "
 "between cycles."
-msgstr "应至少为轮询间隔（%d）的两倍，否则条目会在周期间过期。"
+msgstr "应至少是轮询间隔（%d）的两倍，不然条目在两个周期间过期。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:124
-msgid "Single ports or ranges like 8000-8080, ANDed with the addresses below."
-msgstr "单个端口或范围，例如 8000-8080，与下方地址做“与”运算。"
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:152
+msgid ""
+"Single ports or ranges like 8000-8080, ANDed with the addresses below. Ports "
+"alone select that traffic from every client."
+msgstr ""
+"单一端口或像 8000-8080 这样的区间，与下方的地址是 AND 关系。如果只有端口则选"
+"中来自每个客户端的流量。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:107
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:128
 msgid "Source Addresses"
 msgstr "源地址"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:112
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:138
+msgid "Source Devices"
+msgstr "源设备"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:133
 msgid "Source MAC Addresses"
 msgstr "源 MAC 地址"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:180
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:228
 msgid "Static Destinations"
-msgstr "静态目标"
+msgstr "静态目的地"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:450
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:494
 msgid "Stop"
 msgstr "停止"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:332
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:351
 msgid ""
 "Strict rp_filter will drop shunt's marked traffic on %s. Set rp_filter to 2 "
 "on the policy interface, enable rp_filter_manage to have shunt do it, or "
 "loosen it box-wide; see the README."
-msgstr "严格的反向路由过滤会丢弃 %s 上分流器的标记流量。请将策略接口的反向路由过滤设为 2，或启用反向路由过滤管理让分流器处理，或在全局放宽；详情请参见 README。"
+msgstr ""
+"严格的 rp_filter 会丢弃 shunt 在 %s 上的标记流量。在策略接口上设置 rp_filter "
+"为 2，启用 rp_filter_manage 让 shunt 执行它，或者将它放宽到 box-wide；详见 "
+"README。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:206
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:212
 msgid "Table"
-msgstr "表"
+msgstr "路由表"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:434
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:470
 msgid ""
 "The LAN device the DNS answers cross on their way to the clients, normally "
 "br-lan. One entry per network segment, see the README."
-msgstr "DNS 应答传向客户端所经过的 LAN 设备，通常为 br-lan。每个网段一个条目，详情请参见 README。"
+msgstr ""
+"DNS 应答的 LAN 设备，通常为 br-lan，在它们前往客户端的路上交叉。每个网络段一"
+"个条目，见 README。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:92
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:88
 msgid ""
 "The device or logical interface this policy routes into. A netifd name is "
-"resolved to its device; any other device name is used as entered."
-msgstr "此策略路由进入的设备或逻辑接口。netifd 名称会解析为其设备；其他设备名称按输入原样使用。"
+"resolved to its device; any other device name is used as entered. Several "
+"interfaces are used in order: new connections go to the first one that works "
+"and move to the next one when it goes down or, with probe targets set, stops "
+"answering; running connections stay where they started."
+msgstr ""
+"这个策略路由进的设备或逻辑接口。netifd 名称解析到其设备；任何其他设备名按输入"
+"的使用。按顺序使用几个接口：新连接前往第一个正常工作的接口，在其出现故障时移"
+"到下个接口或者在设置了探测目标情况下停止响应；运行中的连接留在它们启动的地"
+"方。"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:105
+msgid ""
+"The port the transparent proxy listens on, for tcp and udp. It must listen "
+"on loopback or on the wildcard address. Needs kmod-nft-tproxy."
+msgstr ""
+"对于 tcp 和 udp 协议，透明代理监听的端口。它必须监听回环或通配符地址。需要 "
+"kmod-nft-tproxy。"
 
 #: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/logtemplate.js:44
 msgid "The syslog output, pre-filtered for messages related to: %s"
-msgstr "系统日志输出，已预过滤与以下内容相关的消息：%s"
+msgstr "syslog 输出，已预过滤获取和下列内容相关的消息：%s"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:241
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:260
 msgid ""
 "These entries were skipped. Everything else was applied - a rejected entry "
 "never takes the service down."
-msgstr "这些条目已跳过。其余内容都已应用——被拒绝的条目不会导致服务停止。"
+msgstr "这些条目被跳过。应用了所有其他条目——被拒绝的条目永远不会让服务下线。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:136
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:106
 msgid "Too many answers"
-msgstr "应答过多"
+msgstr "回应太多"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:140
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:110
 msgid "Too many stacked VLAN tags"
-msgstr "堆叠的 VLAN 标签过多"
+msgstr "过多的堆叠 VLAN 标签"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:127
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:121
+msgid ""
+"Traffic to networks the routing table already has a route for - your other "
+"subnets, your static routes - stays on the normal path instead of entering "
+"the policy interface. Turn this off only for a hermetic killswitch."
+msgstr ""
+"前往路由表已经有路由的网络的流量——你的其他子网，你的静态路由——待在正常路径上"
+"而不是进入策略接口。仅为密闭的 killswitch 关闭此选项。"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:83
+msgid "Transparent proxy on the router"
+msgstr "路由器上的透明代理"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:97
 msgid "Truncated response"
 msgstr "截断的响应"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:364
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:392
 msgid "Version"
 msgstr "版本"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:235
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:112
+msgid ""
+"What new traffic does when the interface is down or, for a transparent "
+"proxy, when nothing listens on its port."
+msgstr "接口故障时或透明代理没有端口监听时，新流量做什么。"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:285
 msgid ""
 "What the nftables Sets currently hold. Counters are reset whenever an entry "
-"is refreshed, so they show recent activity, not a lifetime total."
-msgstr "nftables 集合当前持有的内容。计数器会在条目刷新时重置，因此显示的是近期活动，而非累计总量。"
+"is refreshed, so they show recent activity, not a lifetime total. A large "
+"Set is shown in part, the entries with the most traffic first - to find one "
+"address in it, enter how it begins."
+msgstr ""
+"nftables 集合当前有的东西。刷新一个条目计数器就会重置，因此它们显示近期活动，"
+"而不是生存时间内的总数。大的集合不会全部显示，优先显示流量最多的条目——要在其"
+"中找到一个地址，请输入它如何开始。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:369
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:397
 msgid "across all policies"
-msgstr "跨所有策略"
+msgstr "所有策略"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:192
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/setreport.js:242
 msgid "all policies"
 msgstr "所有策略"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:134
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:182
+msgid "answers the health probes"
+msgstr "回应健康度探测"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:169
 msgid ""
 "example.com matches that name only, *.example.com matches its subdomains but "
 "not the apex - list both to cover both."
-msgstr "example.com 仅匹配该名称，*.example.com 匹配其子域名但不匹配根域名——同时列出两者即可完整覆盖。"
+msgstr ""
+"example.com 只匹配 example.com。*.example.com 匹配其子域名但不匹配 "
+"example.com，要涵盖子域名和 example.com 需要两个都列出。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:98
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:173
+msgid "in use"
+msgstr "使用中"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:100
 msgid "interface"
 msgstr "接口"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:340
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:367
+msgid "limit reached: %s"
+msgstr "达到了限制：%s"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:359
 msgid "n/a"
-msgstr "不适用"
+msgstr "n/a"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:91
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:53
 msgid "no answer from the backend"
-msgstr "后端无响应"
+msgstr "后端无回应"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:266
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:183
+msgid "no answer to the health probes since %s"
+msgstr "自 %s 起没有回应健康度探测"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:285
 msgid "online documentation"
 msgstr "在线文档"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:109
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:401
+msgid "policy interfaces answering the probes"
+msgstr "回应探测的策略接口"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:78
 msgid "ruleset present, service not running"
-msgstr "规则集存在，服务未运行"
+msgstr "存在规则集，但服务没在运行"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:103
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:66
+msgid "ruleset re-applied %d time(s)"
+msgstr "重新应用了 %d 次规则集"
+
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:72
 msgid "running, but no ruleset in the kernel"
-msgstr "运行中，但内核中无规则集"
+msgstr "运行中，但内核中没有规则集"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:97
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:64
 msgid "running, policy applied"
-msgstr "运行中，策略已应用"
+msgstr "运行中，已应用策略"
 
 #: applications/luci-app-shunt/root/usr/share/luci/menu.d/luci-app-shunt.json:3
 msgid "shunt"
-msgstr "分流器"
+msgstr "shunt"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:114
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:83
 msgid "stopped"
 msgstr "已停止"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:346
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:373
 msgid "unavailable - ucode-mod-resolv missing"
-msgstr "不可用 - 缺少 ucode-mod-resolv"
+msgstr "不可用——没有 ucode-mod-resolv"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:371
+#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:399
 msgid "wildcards are covered by the observer only"
-msgstr "通配符仅由观察器覆盖"
+msgstr "通配符仅适用于观测程序"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/overview.js:221
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:105
-msgid "main"
-msgstr "主路由"
+#~ msgid ""
+#~ "Only needed when the gateway discovered from netifd is wrong. Point to "
+#~ "point interfaces need no gateway at all."
+#~ msgstr "仅在从 netifd 发现的网关错误时才需要。点到点接口根本不需要网关。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:104
-msgid "block"
-msgstr "阻断"
+#~ msgid ""
+#~ "The device or logical interface this policy routes into. A netifd name is "
+#~ "resolved to its device; any other device name is used as entered."
+#~ msgstr ""
+#~ "这条策略路由进的设备或逻辑接口。netifd 名称解析到其设备；任何其他设备名用"
+#~ "作 entered。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:119
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:120
-msgid "tcp"
-msgstr "tcp"
+#~ msgid ""
+#~ "What the nftables Sets currently hold. Counters are reset whenever an "
+#~ "entry is refreshed, so they show recent activity, not a lifetime total."
+#~ msgstr ""
+#~ "nftables 集合目前有什么。每当一个条目刷新时，计数器将重置，这样显示的是近"
+#~ "期活动，不是生存时间总数目。"
 
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:119
-#: applications/luci-app-shunt/htdocs/luci-static/resources/view/shunt/policies.js:120
-msgid "udp"
-msgstr "udp"
+#~ msgid "no answer to the health probes since %s - the fallback applies"
+#~ msgstr "自 %s 起没有对健康度探测的回应——应用了备选"
